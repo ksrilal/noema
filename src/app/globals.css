@@ -738,3 +738,18 @@ body{font-family:'Inter','Noto Sans Sinhala',system-ui,sans-serif;background:var
 .vl-room-focused .vl-books .vs-spine-title{max-height:none;flex:0 1 auto;min-height:0}
 .vl-room-focused .vl-books .vs-spine-rule,.vl-room-focused .vl-books .vs-spine-ornament{flex-shrink:0}
 .vl-room-focused .vl-plank{height:15px}
+
+/* Tree racks: alternating diagonal branches with a central timber trunk.
+   Keep the focused reading view flat and accessible. */
+.vl-room:not(.vl-room-focused) .vl-tree .vl-rack-body{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:0;padding:28px 5px 34px;background:none;border:0;overflow:visible}
+.vl-room:not(.vl-room-focused) .vl-tree .vl-rack-body:before{content:"";position:absolute;z-index:-1;top:20px;bottom:12px;left:calc(50% - 7px);width:14px;background:linear-gradient(90deg,#684027,#c28a50 35%,#986035 70%,#58351f);box-shadow:3px 4px 6px #0005}
+.vl-room:not(.vl-room-focused) .vl-tree .vl-rack-body:after{content:"";position:absolute;bottom:0;left:8%;width:84%;height:15px;border-radius:3px;background:linear-gradient(#d4a16b,#80502d 55%,#57341f);box-shadow:0 6px 10px #0005}
+.vl-room:not(.vl-room-focused) .vl-tree .vl-level{position:relative;width:86%;margin:0 auto 8px;padding:0;background:none;border:0;box-shadow:none;transform:rotate(32deg);transform-origin:50% 90%;border-radius:0}
+.vl-room:not(.vl-room-focused) .vl-tree .vl-level:nth-child(even){transform:rotate(-32deg);margin-left:auto;margin-right:auto}
+.vl-room:not(.vl-room-focused) .vl-tree .vl-level .vs-shelf-label{position:relative;z-index:2;background:#33231ee8;border-radius:5px;width:max-content;max-width:100%;padding:4px;transform:rotate(-32deg);transform-origin:left center}
+.vl-room:not(.vl-room-focused) .vl-tree .vl-level:nth-child(even) .vs-shelf-label{transform:rotate(32deg);transform-origin:right center}
+.vl-room:not(.vl-room-focused) .vl-tree .vl-books-scroll{background:transparent;border-radius:0;scrollbar-width:none}
+.vl-room:not(.vl-room-focused) .vl-tree .vl-books{min-height:105px;padding:0 3px;gap:2px}
+.vl-room:not(.vl-room-focused) .vl-tree .vl-books .vs-spine{height:calc(var(--book-height)*.55);box-shadow:2px 2px 4px #0006}
+.vl-room:not(.vl-room-focused) .vl-tree .vl-plank{height:12px;border-radius:1px;background:linear-gradient(#d7a16a,#a56b38 45%,#684025);border:1px solid #b98551;box-shadow:2px 4px 5px #0004}
+.vl-room-focused .vl-tree .vl-level{transform:none}
