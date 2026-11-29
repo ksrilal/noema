@@ -12,6 +12,7 @@ export interface Book {
   medium: string;
   language: string;
   origin?: string;
+  rackShelf?: string;
   availability: Availability;
   availabilityReason: string;
   borrowedBy: string;
