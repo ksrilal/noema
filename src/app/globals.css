@@ -693,3 +693,28 @@ body{font-family:'Inter','Noto Sans Sinhala',system-ui,sans-serif;background:var
 .connections-trail-detail>div{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
 .connections-footer{border-top:1px solid #8b739b55;margin-top:28px;padding-top:16px}
 @media(max-width:700px){.connections-lab{padding:14px}.connections-compare-head{grid-template-columns:1fr}.connections-dna>div{grid-template-columns:1fr 85px 1fr;gap:5px;font-size:10px}.connections-dna strong{font-size:10px}.connections-orbit svg{min-height:310px}.connections-mode button{font-size:11px}}
+
+/* Physical library: distinct silhouettes, real shelf labels and scrollable book positions. */
+.vl-room{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;align-items:end;padding:20px 12px;background:radial-gradient(ellipse at 50% 0%,#6c493b25,transparent 75%);border-radius:16px}
+.vl-rack{min-width:0;align-self:end;color:#f1d9b8}
+.vl-rack-title{display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:100%;text-align:left;background:#493226;color:#f5dfc1;border:1px solid #a17c55;border-radius:8px;padding:10px;cursor:pointer;margin-bottom:8px}
+.vl-rack-title strong{font-size:12px}.vl-rack-title small{display:block;width:100%;font-size:10px;color:#d5bca4}
+.vl-rack-body{padding:7px;background:linear-gradient(90deg,#70472e,#39271e 8%,#34251e 92%,#70472e);border:5px solid #81583c;border-radius:6px;box-shadow:0 12px 22px #0003}
+.vl-level{min-width:0;margin:0 0 4px}.vl-level .vs-shelf-label{font-size:10px;padding:5px 3px;flex-wrap:wrap;color:#ecd0ac}.vl-level .vs-shelf-label span{font-size:9px}
+.vl-books-scroll{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;min-width:0;background:#251c19}
+.vl-books{display:flex;align-items:flex-end;gap:2px;min-width:100%;width:max-content;min-height:66px;padding:5px 5px 0}
+.vl-books .vs-spine{flex:none;width:calc(var(--book-width)*var(--shelf-zoom));height:calc(var(--book-height)*var(--shelf-zoom));min-width:0;transform:none}
+.vl-books .vs-spine-title{font-size:calc(11px * var(--shelf-zoom))}
+.vl-plank{height:9px;background:linear-gradient(#c29767,#805536 55%,#553523);border:1px solid #b88d5b;border-radius:2px}
+.vl-tree .vl-rack-body{border:0;background:linear-gradient(90deg,transparent 46%,#98643e 46%,#69432d 54%,transparent 54%);box-shadow:none;padding:0 8px}
+.vl-tree .vl-level{background:#493126;border:1px solid #956b49;border-radius:5px;padding:4px;width:91%;margin-bottom:5px;box-shadow:0 4px 9px #0003}
+.vl-tree .vl-level:nth-child(even){margin-left:auto}.vl-tree .vl-level:nth-child(odd){margin-right:auto}
+.vl-round .vl-rack-body{border:0;background:linear-gradient(90deg,transparent 47%,#9b7048 47%,#68452e 53%,transparent 53%);box-shadow:none}
+.vl-round .vl-level{border-radius:16px 16px 50% 50% / 8px 8px 12px 12px;background:#53392a;border:1px solid #aa8055;padding:5px 5px 8px;overflow:hidden}
+.vl-round .vl-plank{border-radius:50%;height:13px}.vl-round .vl-books-scroll{border-radius:8px}
+.vl-empty{font-size:10px;color:#bda38d;align-self:center;padding:10px}
+.vl-room-focused{display:block;padding:12px 0}.vl-room-focused .vl-rack{width:100%}.vl-room-focused .vl-rack-body{padding:12px}.vl-room-focused .vl-level{width:100%;margin:0 0 12px}.vl-room-focused .vl-books{min-height:130px;gap:4px}.vl-room-focused .vl-level .vs-shelf-label{font-size:13px}.vl-room-focused .vl-rack-title strong{font-size:16px}
+.vl-navigation{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.vl-navigation button{background:#493226;color:#f5dfc1;border:1px solid #a17c55;border-radius:6px;padding:9px;cursor:pointer}.vl-navigation button:disabled{opacity:.4}
+.vl-unassigned{margin-top:20px;padding:12px;border:1px dashed #a17c55;border-radius:10px}.vl-unassigned .vl-books-scroll{border-radius:6px}
+@media(max-width:1100px){.vl-room:not(.vl-room-focused){grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}.vl-rack{align-self:start}}
+@media(max-width:650px){.vl-room:not(.vl-room-focused){grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px}.vl-rack-title{padding:7px}.vl-rack-title strong{font-size:10px}}
