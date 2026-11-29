@@ -17,6 +17,7 @@ function normalize(rows: SheetRow[]): Book[] {
     seen.add(id);
     return [{
       id,
+      rackShelf: String(row["Rack / Shelf"] || "").trim(),
       title,
       romanizedTitle: String(row["Searchable (Romanized)"] || "").trim(),
       author: String(row["Author"] || "").trim(),
