@@ -728,3 +728,13 @@ body{font-family:'Inter','Noto Sans Sinhala',system-ui,sans-serif;background:var
 .vl-room-focused .vl-books .vs-spine-ornament{font-size:calc(8px * var(--shelf-zoom))}
 .vl-room-focused .vl-level .vs-shelf-label{font-size:15px;padding:10px}
 .vl-room-focused .vl-level .vs-shelf-label span{font-size:12px}
+
+/* Taller physical shelves: reserve room for the entire spine at every zoom level. */
+.vl-room:not(.vl-room-focused) .vl-books{min-height:145px}
+.vl-room:not(.vl-room-focused) .vl-books .vs-spine{height:calc(var(--book-height) * .78)}
+.vl-room-focused .vl-books{height:auto;max-height:none;min-height:calc(245px * var(--shelf-zoom));padding-top:20px;box-sizing:border-box}
+.vl-room-focused .vl-books .vs-spine{height:calc(var(--book-height) * 1.3 * var(--shelf-zoom));flex:0 0 auto}
+.vl-room-focused .vl-books-scroll,.vl-room-focused .vl-rack-body,.vl-room-focused .vl-level{height:auto;max-height:none}
+.vl-room-focused .vl-books .vs-spine-title{max-height:none;flex:0 1 auto;min-height:0}
+.vl-room-focused .vl-books .vs-spine-rule,.vl-room-focused .vl-books .vs-spine-ornament{flex-shrink:0}
+.vl-room-focused .vl-plank{height:15px}
