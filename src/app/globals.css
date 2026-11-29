@@ -753,3 +753,22 @@ body{font-family:'Inter','Noto Sans Sinhala',system-ui,sans-serif;background:var
 .vl-room:not(.vl-room-focused) .vl-tree .vl-books .vs-spine{height:calc(var(--book-height)*.55);box-shadow:2px 2px 4px #0006}
 .vl-room:not(.vl-room-focused) .vl-tree .vl-plank{height:12px;border-radius:1px;background:linear-gradient(#d7a16a,#a56b38 45%,#684025);border:1px solid #b98551;box-shadow:2px 4px 5px #0004}
 .vl-room-focused .vl-tree .vl-level{transform:none}
+
+/* R5: ivory cylindrical five-tier rotating bookcase, with circular top S0. */
+.vl-room:not(.vl-room-focused) .vl-round .vl-rack-body{position:relative;isolation:isolate;width:88%;margin:auto;padding:0 0 12px;border:0;border-radius:48% 48% 40% 40% / 12px 12px 14px 14px;background:linear-gradient(90deg,#aaa9a1,#efeee6 12%,#d6d5cd 50%,#f6f5ee 88%,#a7a69e);box-shadow:8px 12px 18px #0005;overflow:hidden}
+.vl-room:not(.vl-room-focused) .vl-round .vl-level{position:relative;margin:0;padding:0;border:0;border-radius:0;background:linear-gradient(90deg,#b7b7ae,#e7e6df 20%,#a6a69d 49%,#f4f3ec 50%,#d6d5cc 90%,#a6a69e);overflow:hidden}
+.vl-room:not(.vl-room-focused) .vl-round .vl-level .vs-shelf-label{position:relative;z-index:3;background:#f1efe7;color:#45433d;padding:5px 7px;width:100%;font-weight:600}
+.vl-room:not(.vl-room-focused) .vl-round .vl-level .vs-shelf-label span{color:#69665e}
+.vl-room:not(.vl-room-focused) .vl-round .vl-books-scroll{position:relative;background:linear-gradient(90deg,#a6a69d,#d8d7ce 40%,#99998f 50%,#deddd4 80%);border-radius:0;scrollbar-width:none}
+.vl-room:not(.vl-room-focused) .vl-round .vl-books{min-height:115px;padding:8px 8px 0;gap:2px}
+.vl-room:not(.vl-room-focused) .vl-round .vl-books .vs-spine{height:calc(var(--book-height)*.59)}
+.vl-room:not(.vl-room-focused) .vl-round .vl-books-scroll:after{content:"";position:absolute;bottom:0;left:0;width:25%;height:62%;border-radius:0 100% 0 0;background:linear-gradient(90deg,#c4c3ba,#faf9f2);box-shadow:2px 0 3px #0002;pointer-events:none}
+.vl-room:not(.vl-room-focused) .vl-round .vl-level:nth-child(odd) .vl-books-scroll:after{left:auto;right:0;border-radius:100% 0 0 0}
+.vl-room:not(.vl-room-focused) .vl-round .vl-plank{position:relative;z-index:2;height:15px;border:0;border-radius:50% / 45%;background:linear-gradient(#fffef8 5%,#e7e6dd 45%,#a9a89e);box-shadow:0 3px 5px #0003}
+.vl-room:not(.vl-room-focused) .vl-round .vl-level:first-child .vl-books{min-height:22px}
+.vl-room:not(.vl-room-focused) .vl-round .vl-level:first-child .vl-books-scroll:after{display:none}
+.vl-room:not(.vl-room-focused) .vl-round .vl-empty{color:#55534b}
+.vl-room-focused .vl-round .vl-rack-body{background:#d6d5cc;border:4px solid #eeede5;border-radius:16px}
+.vl-room-focused .vl-round .vl-level{background:#e5e4db;border:1px solid #b4b3a9;border-radius:10px}
+.vl-room-focused .vl-round .vs-shelf-label{color:#49463e}
+.vl-room-focused .vl-round .vl-plank{background:linear-gradient(#fffef8,#b8b7ae);border-color:#d5d4ca;border-radius:50% / 30%}
