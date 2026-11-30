@@ -15,7 +15,6 @@ import type { Book, LibraryView } from "@/types/book";
 import { literaryQuotes } from "@/data/quotes";
 import { VirtualBookshelf } from "@/components/virtual-bookshelf";
 import { DiscoveryHub } from "@/components/discovery-hub";
-import { EnchantedHome } from "@/components/enchanted-home";
 
 const COLORS = ["#8B78E6", "#56B6A6", "#D99B6C", "#719DE2", "#C27DAE", "#A4B96C", "#D3B565", "#8C9EBD"];
 const PAGE_SIZE = 12;
@@ -174,6 +173,10 @@ export function LibraryClient({ books, ebooks = [], libraryOrder = [], error }: 
   }), [visibleBooks, query, category, language, availability]);
   // The row order in Library Order controls only the physical Book Rack collection.
   // Unlisted new books follow in their original Books-sheet order.
+  const homeRackBooks = useMemo(() => {
+    const positions = new Map(libraryOrder.map((id, index) => [id.trim().toUpperCase(), index]));
+    return [...books].sort((a,b) => (positions.get(a.id.trim().toUpperCase()) ?? Number.MAX_SAFE_INTEGER) - (positions.get(b.id.trim().toUpperCase()) ?? Number.MAX_SAFE_INTEGER));
+  }, [books, libraryOrder]);
   const rackBooks = useMemo(() => {
     if (!libraryOrder.length) return filtered;
     const positions = new Map(libraryOrder.map((id, index) => [id.toUpperCase(), index]));
@@ -236,7 +239,7 @@ export function LibraryClient({ books, ebooks = [], libraryOrder = [], error }: 
         {view !== "home" && view !== "explore" ? <div className="result-strip"><span><SlidersHorizontal size={15}/> Showing <strong>{compact(filtered.length)}</strong> of <strong>{compact(visibleBooks.length)}</strong> volumes</span></div> : null}
 
         {view === "explore" ? <DiscoveryHub books={allBooks} onBook={setSelected} onShelf={(term)=>{chooseView("catalogue");setQuery(term);}}/> : null}
-        {view === "home" ? <EnchantedHome books={allBooks} physicalCount={books.length} ebookCount={ebooks.length} onBook={setSelected} onNavigate={(destination,term)=>{if(destination==="rack"||destination==="ebooks")chooseSectionPage(destination,"collection");else chooseView(destination);if(term)setQuery(term);}}/> : null}
+        {view === "home" ? <><div className="section-heading"><div><span className="section-kicker">THE LĀL LITERARY COLLECTION</span><h2>Physical virtual library</h2></div></div><VirtualBookshelf physical books={homeRackBooks} onRead={setReading}/></> : null}
 
         {view === "overview" ? <>
           <div className="kpi-grid">
