@@ -118,6 +118,7 @@ export function LibraryClient({ books, ebooks = [], libraryOrder = [], error }: 
   const allBooks = useMemo(() => [...books, ...ebooks], [books, ebooks]);
   const visibleBooks = view === "catalogue" ? allBooks : (view === "ebooks" || (["overview", "insights", "collection", "authors"].includes(view) && section === "ebooks")) ? ebooks : books;
   const [query, setQuery] = useState("");
+  const [homeFiltersOpen,setHomeFiltersOpen] = useState(false);
   const [quoteIndex, setQuoteIndex] = useState(0);
   const [heroArt, setHeroArt] = useState(0);
   const [category, setCategory] = useState("All categories");
@@ -173,10 +174,6 @@ export function LibraryClient({ books, ebooks = [], libraryOrder = [], error }: 
   }), [visibleBooks, query, category, language, availability]);
   // The row order in Library Order controls only the physical Book Rack collection.
   // Unlisted new books follow in their original Books-sheet order.
-  const homeRackBooks = useMemo(() => {
-    const positions = new Map(libraryOrder.map((id, index) => [id.trim().toUpperCase(), index]));
-    return [...books].sort((a,b) => (positions.get(a.id.trim().toUpperCase()) ?? Number.MAX_SAFE_INTEGER) - (positions.get(b.id.trim().toUpperCase()) ?? Number.MAX_SAFE_INTEGER));
-  }, [books, libraryOrder]);
   const rackBooks = useMemo(() => {
     if (!libraryOrder.length) return filtered;
     const positions = new Map(libraryOrder.map((id, index) => [id.toUpperCase(), index]));
@@ -227,7 +224,7 @@ export function LibraryClient({ books, ebooks = [], libraryOrder = [], error }: 
     <main className="main">
       <header className="topbar"><button className="menu-toggle icon-button" aria-label="Open navigation" onClick={() => setSidebarOpen(true)}><Menu size={22}/></button><div className="breadcrumb">Collection <ChevronRight size={14}/><span>{["collection","overview","insights","authors"].includes(view) ? (section === "rack" ? "Book Rack" : "Ebooks") + " / " + sectionNav.find(n=>n.id===view)?.label : nav.find((n) => n.id === view)?.label}</span></div><div className="topbar-right"><div className="theme-control"><button type="button" className="theme-trigger" aria-label="Select color theme" aria-expanded={themeMenuOpen} onClick={() => setThemeMenuOpen(!themeMenuOpen)}>{theme === "light" ? <Sun size={18}/> : theme === "dark" ? <Moon size={18}/> : <Monitor size={18}/>}<span>{theme === "system" ? "System" : theme === "dark" ? "Dark" : "Light"}</span><ChevronDown size={14}/></button>{themeMenuOpen ? <div className="theme-menu" role="group" aria-label="Color theme">{([["system","System",Monitor],["light","Light",Sun],["dark","Dark",Moon]] as const).map(([value,label,Icon])=><button type="button" key={value} className={theme === value ? "theme-option selected" : "theme-option"} onClick={()=>{setTheme(value);setThemeMenuOpen(false);}}><Icon size={16}/>{label}{theme === value ? <Check size={14}/> : null}</button>)}</div> : null}</div><div className="avatar">L</div></div></header>
       <div className="page">
-        <div className="intro"><div><div className="eyebrow"><span className="eyebrow-line"/> THE ART OF COLLECTING KNOWLEDGE</div><h1>{view === "home" ? <>Where words <em>remain.</em></> : view === "overview" ? <>{section === "rack" ? "Book Rack" : "Ebooks"} <em>overview.</em></> : view === "explore" ? <>Literary <em>world.</em></> : view === "catalogue" ? <>All <em>books.</em></> : view === "collection" ? <>{section === "rack" ? "Book Rack" : "Ebooks"} <em>collection.</em></> : view === "rack" ? <>Your <em>book rack.</em></> : view === "ebooks" ? <>Digital <em>library.</em></> : view === "insights" ? <>{section === "rack" ? "Book Rack" : "Ebooks"} <em>insights.</em></> : <>{section === "rack" ? "Book Rack" : "Ebooks"} <em>authors.</em></>}</h1><p>{subtitle}</p></div><div className="intro-mark"><LibraryBig size={28} strokeWidth={1.2}/></div></div>
+        <div className="intro"><div><div className="eyebrow"><span className="eyebrow-line"/> THE ART OF COLLECTING KNOWLEDGE</div><h1>{view === "home" ? <>Where words <em>remain.</em></> : view === "overview" ? <>{section === "rack" ? "Book Rack" : "Ebooks"} <em>overview.</em></> : view === "explore" ? <>Literary <em>world.</em></> : view === "catalogue" ? <>All <em>books.</em></> : view === "collection" ? <>{section === "rack" ? "Book Rack" : "Ebooks"} <em>collection.</em></> : view === "rack" ? <>Your <em>book rack.</em></> : view === "ebooks" ? <>Digital <em>library.</em></> : view === "insights" ? <>{section === "rack" ? "Book Rack" : "Ebooks"} <em>insights.</em></> : <>{section === "rack" ? "Book Rack" : "Ebooks"} <em>authors.</em></>}</h1><p>{subtitle}</p></div>{view === "home" ? <button type="button" className="intro-mark home-library-filter-toggle" aria-label="Toggle virtual library filters" aria-expanded={homeFiltersOpen} aria-controls="home-library-filters" onClick={()=>setHomeFiltersOpen(v=>!v)}><LibraryBig size={28} strokeWidth={1.2}/></button> : <div className="intro-mark"><LibraryBig size={28} strokeWidth={1.2}/></div>}</div>
         {error ? <div role="alert" className="setup-notice"><CircleHelp size={21}/><div><strong>Your collection is temporarily unavailable</strong><p>Please try again later.</p></div></div> : null}
         {view !== "home" && view !== "explore" ? <section className="filter-panel" aria-label="Library filters">
           <div className="search-wrap"><Search size={18}/><input aria-label="Search books" placeholder="Search title, author, translator, editor or book ID…" value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); }}/></div>
@@ -239,7 +236,13 @@ export function LibraryClient({ books, ebooks = [], libraryOrder = [], error }: 
         {view !== "home" && view !== "explore" ? <div className="result-strip"><span><SlidersHorizontal size={15}/> Showing <strong>{compact(filtered.length)}</strong> of <strong>{compact(visibleBooks.length)}</strong> volumes</span></div> : null}
 
         {view === "explore" ? <DiscoveryHub books={allBooks} onBook={setSelected} onShelf={(term)=>{chooseView("catalogue");setQuery(term);}}/> : null}
-        {view === "home" ? <><div className="section-heading"><div><span className="section-kicker">THE LĀL LITERARY COLLECTION</span><h2>Physical virtual library</h2></div></div><VirtualBookshelf physical books={homeRackBooks} onRead={setReading}/></> : null}
+        {view === "home" ? <><div className="section-heading"><div><span className="section-kicker">THE LĀL LITERARY COLLECTION</span><h2>Physical virtual library</h2></div></div>{homeFiltersOpen ? <section id="home-library-filters" className="filter-panel" aria-label="Library filters">
+          <div className="search-wrap"><Search size={18}/><input aria-label="Search books" placeholder="Search title, author, translator, editor or book ID…" value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); }}/></div>
+          <div className="select-wrap"><Filter size={16}/><select aria-label="Filter by category" value={category} onChange={(e) => { setCategory(e.target.value); setPage(1); }}><option>All categories</option>{categories.map((x) => <option key={x}>{x}</option>)}</select><ChevronDown size={15}/></div>
+          <div className="select-wrap"><select aria-label="Filter by language" value={language} onChange={(e) => { setLanguage(e.target.value); setPage(1); }}><option>All languages</option>{languages.map((x) => <option key={x}>{x}</option>)}</select><ChevronDown size={15}/></div>
+          <div className="select-wrap"><select aria-label="Filter by availability" value={availability} onChange={(e) => { setAvailability(e.target.value); setPage(1); }}><option>All statuses</option>{statuses.map((x) => <option key={x}>{x}</option>)}</select><ChevronDown size={15}/></div>
+          {activeFilters ? <button type="button" className="clear-button" onClick={clear}><X size={15}/> Clear</button> : null}
+        </section> : null}<VirtualBookshelf physical books={rackBooks} searchQuery={query} onRead={setReading}/></> : null}
 
         {view === "overview" ? <>
           <div className="kpi-grid">
