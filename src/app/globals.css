@@ -796,3 +796,7 @@ body{font-family:'Inter','Noto Sans Sinhala',system-ui,sans-serif;background:var
 /* Home: retain rack navigation and count without introductory copy. */
 .home-physical-library .vs-toolbar>div:first-child{display:none}
 .home-physical-library .vs-toolbar{justify-content:flex-end;margin-top:0}
+
+.home-physical-library{position:relative}
+.home-physical-library .home-rack-shortcut{position:absolute;z-index:5;right:3%;top:clamp(100px,22vw,230px);width:70px;height:70px;display:grid;place-items:center}
+@media(max-width:900px){.home-physical-library .home-rack-shortcut{top:0;right:0;width:48px;height:48px}.home-physical-library .vs-toolbar{padding-right:60px;min-height:48px}}
