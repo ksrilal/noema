@@ -785,3 +785,10 @@ body{font-family:'Inter','Noto Sans Sinhala',system-ui,sans-serif;background:var
 .vl-room-focused .vl-round .vl-rack-body{background:#68452e;border-color:#a7784d}
 .vl-room-focused .vl-round .vl-level{background:#493126;border-color:#956b49}
 .vl-room-focused .vl-round .vs-shelf-label{color:#ecd0ac}
+
+.home-library-filter-toggle{cursor:pointer;position:relative;color:var(--accent,#a88aff);border:1px solid #a88aff80;animation:home-library-glow 3s ease-in-out infinite;transition:background .2s,transform .2s}
+.home-library-filter-toggle:hover,.home-library-filter-toggle[aria-expanded=true]{background:#7660b44d;transform:scale(1.06);box-shadow:0 0 24px #a88aff88}
+.home-library-filter-toggle:focus-visible{outline:2px solid #cbb8ff;outline-offset:5px}
+@keyframes home-library-glow{0%,100%{box-shadow:0 0 8px #a88aff35,0 0 0 0 #a88aff20}50%{box-shadow:0 0 23px #a88aff80,0 0 0 7px #a88aff0d}}
+@media(prefers-reduced-motion:reduce){.home-library-filter-toggle{animation:none;transition:none;box-shadow:0 0 12px #a88aff55}}
+#home-library-filters{margin-bottom:20px}
