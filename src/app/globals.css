@@ -792,3 +792,7 @@ body{font-family:'Inter','Noto Sans Sinhala',system-ui,sans-serif;background:var
 @keyframes home-library-glow{0%,100%{box-shadow:0 0 8px #a88aff35,0 0 0 0 #a88aff20}50%{box-shadow:0 0 23px #a88aff80,0 0 0 7px #a88aff0d}}
 @media(prefers-reduced-motion:reduce){.home-library-filter-toggle{animation:none;transition:none;box-shadow:0 0 12px #a88aff55}}
 #home-library-filters{margin-bottom:20px}
+
+/* Home: retain rack navigation and count without introductory copy. */
+.home-physical-library .vs-toolbar>div:first-child{display:none}
+.home-physical-library .vs-toolbar{justify-content:flex-end;margin-top:0}
