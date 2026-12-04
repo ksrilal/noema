@@ -851,25 +851,10 @@ html body .theme-grid-menu .theme-preview-name{display:flex;justify-content:spac
 .theme-auto-control input{accent-color:var(--accent);width:16px;height:16px}
 
 
-/* Interpolate palette tokens themselves, including gradient backgrounds. */
-@property --ink{syntax:"<color>";inherits:true;initial-value:transparent}
-@property --muted{syntax:"<color>";inherits:true;initial-value:transparent}
-@property --accent{syntax:"<color>";inherits:true;initial-value:transparent}
-@property --line{syntax:"<color>";inherits:true;initial-value:transparent}
-@property --canvas{syntax:"<color>";inherits:true;initial-value:transparent}
-@property --surface{syntax:"<color>";inherits:true;initial-value:transparent}
-@property --soft{syntax:"<color>";inherits:true;initial-value:transparent}
-@property --sidebar{syntax:"<color>";inherits:true;initial-value:transparent}
-@property --sidebar2{syntax:"<color>";inherits:true;initial-value:transparent}
-@property --on-sidebar{syntax:"<color>";inherits:true;initial-value:transparent}
-@property --field{syntax:"<color>";inherits:true;initial-value:transparent}
-@property --accent-soft{syntax:"<color>";inherits:true;initial-value:transparent}
-@property --white{syntax:"<color>";inherits:true;initial-value:transparent}
-@property --forest{syntax:"<color>";inherits:true;initial-value:transparent}
-@property --gold{syntax:"<color>";inherits:true;initial-value:transparent}
-@property --muted-strong{syntax:"<color>";inherits:true;initial-value:transparent}
-html[data-library-theme]{transition-property:--ink,--muted,--accent,--line,--canvas,--surface,--soft,--sidebar,--sidebar2,--on-sidebar,--field,--accent-soft,--white,--forest,--gold,--muted-strong;transition-duration:60s;transition-timing-function:linear}
+
+/* Restore immediate theme selection; animate only automatic changes. */
 html[data-library-theme] body,html[data-library-theme] .app-shell,html[data-library-theme] .main{background-color:var(--canvas)}
 html[data-library-theme] .sidebar{background:linear-gradient(180deg,var(--sidebar),var(--sidebar2))}
 html[data-library-theme] .topbar{background-color:var(--surface)}
-@media(prefers-reduced-motion:reduce){html[data-library-theme]{transition-duration:0s}}
+html[data-theme-rotating="true"] body,html[data-theme-rotating="true"] .app-shell,html[data-theme-rotating="true"] .main,html[data-theme-rotating="true"] .topbar,html[data-theme-rotating="true"] .panel,html[data-theme-rotating="true"] .kpi-card{transition:background-color 60s linear,color 60s linear,border-color 60s linear}
+@media(prefers-reduced-motion:reduce){html[data-theme-rotating="true"] *{transition-duration:0s!important}}
