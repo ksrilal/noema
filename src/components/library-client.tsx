@@ -128,22 +128,21 @@ export function LibraryClient({ books, ebooks = [], libraryOrder = [], error }: 
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [catalogueMode, setCatalogueMode] = useState<"grid" | "list">("grid");
   const [collectionTab, setCollectionTab] = useState<"list" | "shelf">("shelf");
-  const [theme, setTheme] = useState<"system" | "light" | "dark">("system");
+  const [theme, setTheme] = useState<"scholar" | "archive" | "midnight">("scholar");
   const [themeMenuOpen, setThemeMenuOpen] = useState(false);
   useEffect(() => { setQuoteIndex(Math.floor(Math.random() * literaryQuotes.length)); setHeroArt(Math.floor(Math.random() * 5)); }, []);
   useEffect(() => {
     const saved = window.localStorage.getItem("noema-theme");
-    if (saved === "light" || saved === "dark" || saved === "system") setTheme(saved);
+    if (saved === "scholar" || saved === "archive" || saved === "midnight") setTheme(saved);
+    else if (saved === "light") setTheme("archive");
+    else if (saved === "dark") setTheme("midnight");
     const savedMode = window.localStorage.getItem("noema-catalogue-mode");
     if (savedMode === "grid" || savedMode === "list") setCatalogueMode(savedMode);
   }, []);
   useEffect(() => {
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const apply = () => { document.documentElement.dataset.theme = theme === "system" ? (media.matches ? "dark" : "light") : theme; };
-    apply();
-    media.addEventListener("change", apply);
+    document.documentElement.dataset.theme = theme === "archive" ? "light" : "dark";
+    document.documentElement.dataset.libraryTheme = theme;
     window.localStorage.setItem("noema-theme", theme);
-    return () => media.removeEventListener("change", apply);
   }, [theme]);
   const chooseCatalogueMode = (mode: "grid" | "list") => {
     setCatalogueMode(mode);
@@ -221,7 +220,7 @@ export function LibraryClient({ books, ebooks = [], libraryOrder = [], error }: 
     </aside>
     {sidebarOpen ? <button className="mobile-scrim" aria-label="Close menu" onClick={() => setSidebarOpen(false)} /> : null}
     <main className="main">
-      <header className="topbar"><button className="menu-toggle icon-button" aria-label="Open navigation" onClick={() => setSidebarOpen(true)}><Menu size={22}/></button><div className="breadcrumb">Collection <ChevronRight size={14}/><span>{["collection","overview","insights","authors"].includes(view) ? (section === "rack" ? "Book Rack" : "Ebooks") + " / " + sectionNav.find(n=>n.id===view)?.label : nav.find((n) => n.id === view)?.label}</span></div><div className="topbar-right"><div className="theme-control"><button type="button" className="theme-trigger" aria-label="Select color theme" aria-expanded={themeMenuOpen} onClick={() => setThemeMenuOpen(!themeMenuOpen)}>{theme === "light" ? <Sun size={18}/> : theme === "dark" ? <Moon size={18}/> : <Monitor size={18}/>}<span>{theme === "system" ? "System" : theme === "dark" ? "Dark" : "Light"}</span><ChevronDown size={14}/></button>{themeMenuOpen ? <div className="theme-menu" role="group" aria-label="Color theme">{([["system","System",Monitor],["light","Light",Sun],["dark","Dark",Moon]] as const).map(([value,label,Icon])=><button type="button" key={value} className={theme === value ? "theme-option selected" : "theme-option"} onClick={()=>{setTheme(value);setThemeMenuOpen(false);}}><Icon size={16}/>{label}{theme === value ? <Check size={14}/> : null}</button>)}</div> : null}</div><div className="avatar">L</div></div></header>
+      <header className="topbar"><button className="menu-toggle icon-button" aria-label="Open navigation" onClick={() => setSidebarOpen(true)}><Menu size={22}/></button><div className="breadcrumb">Collection <ChevronRight size={14}/><span>{["collection","overview","insights","authors"].includes(view) ? (section === "rack" ? "Book Rack" : "Ebooks") + " / " + sectionNav.find(n=>n.id===view)?.label : nav.find((n) => n.id === view)?.label}</span></div><div className="topbar-right"><div className="theme-control"><button type="button" className="theme-trigger" aria-label="Select color theme" aria-expanded={themeMenuOpen} onClick={() => setThemeMenuOpen(!themeMenuOpen)}>{theme === "archive" ? <Sun size={18}/> : theme === "midnight" ? <Moon size={18}/> : <LibraryBig size={18}/>}<span>{theme === "scholar" ? "Scholar’s Study" : theme === "archive" ? "Ancient Archive" : "Midnight Library"}</span><ChevronDown size={14}/></button>{themeMenuOpen ? <div className="theme-menu" role="group" aria-label="Color theme">{([["scholar","Scholar’s Study",LibraryBig],["archive","Ancient Archive",Sun],["midnight","Midnight Library",Moon]] as const).map(([value,label,Icon])=><button type="button" key={value} className={theme === value ? "theme-option selected" : "theme-option"} onClick={()=>{setTheme(value);setThemeMenuOpen(false);}}><Icon size={16}/>{label}{theme === value ? <Check size={14}/> : null}</button>)}</div> : null}</div><div className="avatar">L</div></div></header>
       <div className="page">
         {view !== "home" ? <div className="intro"><div><div className="eyebrow"><span className="eyebrow-line"/> THE ART OF COLLECTING KNOWLEDGE</div><h1>{view === "overview" ? <>{section === "rack" ? "Book Rack" : "Ebooks"} <em>overview.</em></> : view === "explore" ? <>Literary <em>world.</em></> : view === "catalogue" ? <>All <em>books.</em></> : view === "collection" ? <>{section === "rack" ? "Book Rack" : "Ebooks"} <em>collection.</em></> : view === "rack" ? <>Your <em>book rack.</em></> : view === "ebooks" ? <>Digital <em>library.</em></> : view === "insights" ? <>{section === "rack" ? "Book Rack" : "Ebooks"} <em>insights.</em></> : <>{section === "rack" ? "Book Rack" : "Ebooks"} <em>authors.</em></>}</h1><p>{subtitle}</p></div><div className="intro-mark"><LibraryBig size={28} strokeWidth={1.2}/></div></div> : null}
         {error ? <div role="alert" className="setup-notice"><CircleHelp size={21}/><div><strong>Your collection is temporarily unavailable</strong><p>Please try again later.</p></div></div> : null}
