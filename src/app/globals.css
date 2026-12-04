@@ -800,3 +800,14 @@ body{font-family:'Inter','Noto Sans Sinhala',system-ui,sans-serif;background:var
 .home-physical-library{position:relative}
 .home-physical-library .home-rack-shortcut{position:absolute;z-index:5;right:3%;top:clamp(100px,22vw,230px);width:70px;height:70px;display:grid;place-items:center}
 @media(max-width:900px){.home-physical-library .home-rack-shortcut{top:0;right:0;width:48px;height:48px}.home-physical-library .vs-toolbar{padding-right:60px;min-height:48px}}
+
+/* NOEMA literary palettes */
+[data-library-theme="scholar"]{--ink:#f0e7d4;--muted:#b1bcaa;--forest:#d0b77d;--gold:#d0b77d;--line:#3b493d;--canvas:#171e19;--white:#222d25;--surface:#222d25;--soft:#303e31;--sidebar:#111a14;--sidebar2:#26392a;--on-sidebar:#e9e6d5;--field:#29372b;--accent:#d0b77d;--accent-soft:#3c4833;--muted-strong:#d0d8c6}
+[data-library-theme="archive"]{--ink:#483827;--muted:#75634d;--forest:#765637;--gold:#8b6237;--line:#d5c5a9;--canvas:#eee5d2;--white:#faf3e5;--surface:#faf3e5;--soft:#e5d8bf;--sidebar:#4c392a;--sidebar2:#72563c;--on-sidebar:#f6e9d0;--field:#f0e5d0;--accent:#80572e;--accent-soft:#e4d1ad;--muted-strong:#66513b}
+[data-library-theme="midnight"]{--ink:#e9e8f4;--muted:#aebbd0;--forest:#c6b4e5;--gold:#d3b47f;--line:#34425a;--canvas:#101827;--white:#1d293b;--surface:#1d293b;--soft:#28364d;--sidebar:#0d1422;--sidebar2:#23334e;--on-sidebar:#e5e9f4;--field:#26344a;--accent:#b6a0d8;--accent-soft:#333a56;--muted-strong:#c8d2e3}
+[data-library-theme] .home-library-filter-toggle{color:var(--accent);border-color:var(--accent);background:var(--soft);animation:literary-glow 3s ease-in-out infinite}
+@keyframes literary-glow{0%,100%{box-shadow:0 0 6px color-mix(in srgb,var(--accent) 30%,transparent)}50%{box-shadow:0 0 23px color-mix(in srgb,var(--accent) 65%,transparent)}}
+[data-library-theme] .vl-room{background:radial-gradient(ellipse at 50% 80%,color-mix(in srgb,var(--accent) 9%,transparent),transparent 75%)}
+[data-library-theme] .theme-menu{min-width:205px}
+[data-library-theme] .theme-trigger{white-space:nowrap}
+@media(prefers-reduced-motion:reduce){[data-library-theme] .home-library-filter-toggle{animation:none}}
