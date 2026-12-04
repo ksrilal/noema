@@ -846,7 +846,30 @@ html body .theme-grid-menu .theme-preview-name{display:flex;justify-content:spac
 @media(max-width:600px){html body .theme-menu.theme-grid-menu{position:fixed;top:65px;right:12px;width:calc(100vw - 24px);gap:8px;padding:8px}html body .theme-grid-menu .theme-preview-art{padding:7px;min-height:85px}html body .theme-grid-menu .theme-preview-name{font-size:10px}}
 
 /* Gentle palette transitions without layout animation. */
-html,body,body *:not(svg):not(svg *){transition-property:background-color,color,border-color,outline-color,fill,stroke;transition-duration:60s;transition-timing-function:linear}
+
 .theme-auto-control{grid-column:1/-1;display:flex;align-items:center;gap:9px;padding:9px 4px;color:var(--ink);font-size:12px;cursor:pointer}
 .theme-auto-control input{accent-color:var(--accent);width:16px;height:16px}
-@media(prefers-reduced-motion:reduce){html,body,body *:not(svg):not(svg *){transition-duration:0s}}
+
+
+/* Interpolate palette tokens themselves, including gradient backgrounds. */
+@property --ink{syntax:"<color>";inherits:true;initial-value:transparent}
+@property --muted{syntax:"<color>";inherits:true;initial-value:transparent}
+@property --accent{syntax:"<color>";inherits:true;initial-value:transparent}
+@property --line{syntax:"<color>";inherits:true;initial-value:transparent}
+@property --canvas{syntax:"<color>";inherits:true;initial-value:transparent}
+@property --surface{syntax:"<color>";inherits:true;initial-value:transparent}
+@property --soft{syntax:"<color>";inherits:true;initial-value:transparent}
+@property --sidebar{syntax:"<color>";inherits:true;initial-value:transparent}
+@property --sidebar2{syntax:"<color>";inherits:true;initial-value:transparent}
+@property --on-sidebar{syntax:"<color>";inherits:true;initial-value:transparent}
+@property --field{syntax:"<color>";inherits:true;initial-value:transparent}
+@property --accent-soft{syntax:"<color>";inherits:true;initial-value:transparent}
+@property --white{syntax:"<color>";inherits:true;initial-value:transparent}
+@property --forest{syntax:"<color>";inherits:true;initial-value:transparent}
+@property --gold{syntax:"<color>";inherits:true;initial-value:transparent}
+@property --muted-strong{syntax:"<color>";inherits:true;initial-value:transparent}
+html[data-library-theme]{transition-property:--ink,--muted,--accent,--line,--canvas,--surface,--soft,--sidebar,--sidebar2,--on-sidebar,--field,--accent-soft,--white,--forest,--gold,--muted-strong;transition-duration:60s;transition-timing-function:linear}
+html[data-library-theme] body,html[data-library-theme] .app-shell,html[data-library-theme] .main{background-color:var(--canvas)}
+html[data-library-theme] .sidebar{background:linear-gradient(180deg,var(--sidebar),var(--sidebar2))}
+html[data-library-theme] .topbar{background-color:var(--surface)}
+@media(prefers-reduced-motion:reduce){html[data-library-theme]{transition-duration:0s}}
