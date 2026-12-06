@@ -858,3 +858,14 @@ html[data-library-theme] .sidebar{background:linear-gradient(180deg,var(--sideba
 html[data-library-theme] .topbar{background-color:var(--surface)}
 html[data-theme-rotating="true"] body,html[data-theme-rotating="true"] .app-shell,html[data-theme-rotating="true"] .main,html[data-theme-rotating="true"] .topbar,html[data-theme-rotating="true"] .panel,html[data-theme-rotating="true"] .kpi-card{transition:background-color 60s linear,color 60s linear,border-color 60s linear}
 @media(prefers-reduced-motion:reduce){html[data-theme-rotating="true"] *{transition-duration:0s!important}}
+
+/* R2-S0 is an exposed top board, not an enclosed compartment. */
+.vl-rack-2 .vl-rack-body{border:0;background:none;padding:0;box-shadow:none}
+.vl-rack-2 .vl-level:not(.vl-open-top){background:#39271e;border-left:5px solid #81583c;border-right:5px solid #81583c;padding:0 7px;margin:0}
+.vl-rack-2 .vl-level:last-child:not(.vl-open-top){border-bottom:5px solid #81583c;border-radius:0 0 6px 6px}
+.vl-rack-2 .vl-open-top{background:transparent;border:0;padding:0;margin:0}
+.vl-rack-2 .vl-open-top .vl-books-scroll{background:transparent}
+.vl-rack-2 .vl-open-top .vs-shelf-label{color:var(--ink)}
+.vl-rack-2 .vl-open-top .vs-shelf-label span{color:var(--muted)}
+.vl-rack-2 .vl-open-top .vl-plank{height:16px;border-radius:3px;background:linear-gradient(#c29767,#805536 55%,#553523)}
+.vl-room-focused .vl-rack-2 .vl-level:not(.vl-open-top){padding:0 12px}
