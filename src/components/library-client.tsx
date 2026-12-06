@@ -247,7 +247,7 @@ export function LibraryClient({ books, ebooks = [], libraryOrder = [], error }: 
         {view !== "home" && view !== "explore" ? <div className="result-strip"><span><SlidersHorizontal size={15}/> Showing <strong>{compact(filtered.length)}</strong> of <strong>{compact(visibleBooks.length)}</strong> volumes</span></div> : null}
 
         {view === "explore" ? <DiscoveryHub books={allBooks} onBook={setSelected} onShelf={(term)=>{chooseView("catalogue");setQuery(term);}}/> : null}
-        {view === "home" ? <><div className="home-physical-library"><button type="button" className="intro-mark home-library-filter-toggle home-rack-shortcut" aria-label="Open Book Rack Collection" title="Open Book Rack Collection" onClick={()=>chooseSectionPage("rack","collection")}><LibraryBig size={28} strokeWidth={1.2}/></button><VirtualBookshelf physical books={rackBooks} searchQuery={query} onRead={setReading}/></div></> : null}
+        {view === "home" ? <><div className="home-physical-library"><button type="button" className="intro-mark home-library-filter-toggle home-rack-shortcut" aria-label="Open Book Rack Collection" title="Open Book Rack Collection" onClick={()=>chooseSectionPage("rack","collection")}><LibraryBig size={28} strokeWidth={1.2}/></button><VirtualBookshelf physical showFloatingUnavailable books={rackBooks} searchQuery={query} onRead={setReading}/></div></> : null}
 
         {view === "overview" ? <>
           <div className="kpi-grid">
