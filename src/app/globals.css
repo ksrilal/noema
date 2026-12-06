@@ -875,3 +875,14 @@ html[data-theme-rotating="true"] body,html[data-theme-rotating="true"] .app-shel
 .vl-rack-stack{display:flex;flex-direction:column;gap:8px;min-width:0;width:100%}
 .vl-room-focused .vl-rack-stack{grid-column:1/-1}
 @media(max-width:900px){.vl-room:not(.vl-room-focused){grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Contain each rack inside its own grid track. */
+.vl-room:not(.vl-room-focused){grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;align-items:end}
+.vl-room .vl-rack-stack,.vl-room .vl-rack-stack>.vl-rack{width:100%;min-width:0;max-width:100%;box-sizing:border-box;align-self:stretch}
+.vl-room .vl-rack-body,.vl-room .vl-level,.vl-room .vl-books-scroll,.vl-room .vl-rack-title{min-width:0;max-width:100%;box-sizing:border-box}
+.vl-room .vl-books-scroll{width:100%;overflow-x:auto;overflow-y:hidden}
+.vl-room .vl-books{width:max-content;max-width:none;min-width:100%}
+.vl-room:not(.vl-room-focused) .vl-tree .vl-level{width:76%;max-width:76%;margin-left:auto;margin-right:auto}
+.vl-room:not(.vl-room-focused) .vl-rack-stack{overflow:hidden;padding:12px 4px 4px}
+.vl-room:not(.vl-room-focused) .vl-tree .vl-rack-body{padding-left:12px;padding-right:12px}
+@media(max-width:900px){.vl-room:not(.vl-room-focused){grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
