@@ -891,3 +891,16 @@ html[data-theme-rotating="true"] body,html[data-theme-rotating="true"] .app-shel
 .vl-room:not(.vl-room-focused){align-items:end}
 .vl-room:not(.vl-room-focused)>.vl-rack-stack{align-self:end;justify-content:flex-end;height:auto;min-height:0}
 .vl-room:not(.vl-room-focused)>.vl-rack-stack>.vl-rack{flex:0 0 auto}
+
+/* Floating unavailable volumes occupy the air above R5 and R2 without moving the floor. */
+.vl-room:not(.vl-room-focused){position:relative}
+.vl-floating-unavailable{position:absolute;top:28px;left:2%;width:46%;max-height:320px;z-index:2;padding:18px;box-sizing:border-box;border:1px solid color-mix(in srgb,var(--accent) 24%,transparent);border-radius:18px;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--accent) 9%,transparent),transparent 75%)}
+.vl-floating-heading{display:flex;align-items:center;flex-wrap:wrap;gap:9px;color:var(--accent)}
+.vl-floating-heading small{color:var(--muted);margin-left:auto}
+.vl-floating-scroll{overflow:auto;padding:22px 8px 18px;max-height:230px}
+.vl-floating-books{display:flex;align-items:center;gap:12px;width:max-content;min-width:100%;--shelf-zoom:.85}
+.vl-floating-books .vs-spine{flex:none;animation:vl-levitate 5s ease-in-out infinite;box-shadow:0 8px 18px #0005,0 0 12px color-mix(in srgb,var(--accent) 20%,transparent)}
+.vl-floating-books .vs-spine:nth-child(3n){animation-delay:-1.7s}.vl-floating-books .vs-spine:nth-child(3n+1){animation-delay:-3.3s}
+@keyframes vl-levitate{0%,100%{translate:0 -5px;rotate:-4deg}50%{translate:0 6px;rotate:4deg}}
+@media(max-width:900px){.vl-floating-unavailable{position:relative;top:auto;left:auto;width:100%;grid-column:1/-1;max-height:none}}
+@media(prefers-reduced-motion:reduce){.vl-floating-books .vs-spine{animation:none}}
