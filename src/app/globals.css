@@ -886,3 +886,8 @@ html[data-theme-rotating="true"] body,html[data-theme-rotating="true"] .app-shel
 .vl-room:not(.vl-room-focused) .vl-rack-stack{overflow:hidden;padding:12px 4px 4px}
 .vl-room:not(.vl-room-focused) .vl-tree .vl-rack-body{padding-left:12px;padding-right:12px}
 @media(max-width:900px){.vl-room:not(.vl-room-focused){grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+
+/* Align all floor-standing racks on a common baseline; R1 remains above R3. */
+.vl-room:not(.vl-room-focused){align-items:end}
+.vl-room:not(.vl-room-focused)>.vl-rack-stack{align-self:end;justify-content:flex-end;height:auto;min-height:0}
+.vl-room:not(.vl-room-focused)>.vl-rack-stack>.vl-rack{flex:0 0 auto}
