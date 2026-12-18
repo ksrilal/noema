@@ -904,3 +904,52 @@ html[data-theme-rotating="true"] body,html[data-theme-rotating="true"] .app-shel
 @keyframes vl-levitate{0%,100%{translate:0 -5px;rotate:-4deg}50%{translate:0 6px;rotate:4deg}}
 @media(max-width:900px){.vl-floating-unavailable{position:relative;top:auto;left:auto;width:100%;grid-column:1/-1;max-height:none}}
 @media(prefers-reduced-motion:reduce){.vl-floating-books .vs-spine{animation:none}}
+
+/* Original, ID-keyed portrait artwork */
+.book-cover{height:clamp(180px,23vw,260px)}
+.book-cover.has-illustration,.dialog-cover.has-illustration{
+ display:flex;align-items:center;justify-content:center;background:#26232d!important;
+ padding:10px;overflow:hidden;position:relative;isolation:isolate;
+}
+.book-cover.has-illustration::before{display:none}
+.dialog-cover.has-illustration{height:340px;padding:12px}
+.vs-book-cover.has-illustration{padding:12px;gap:0;justify-content:center;min-height:0}
+.noema-illustrated-cover{
+ position:relative;display:block;height:100%;max-width:100%;aspect-ratio:2/3;
+ flex:none;overflow:hidden;isolation:isolate;container-type:inline-size;
+ border-radius:4px 9px 9px 4px;background:#29232c;
+ box-shadow:0 5px 15px #0005,inset 3px 0 5px #0005;
+ color:#fff8e8;text-align:center;
+}
+.noema-illustrated-cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.noema-illustrated-cover::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(180deg,#0c0a10db,#0c0a1070 30%,transparent 52%,transparent 63%,#0c0a10cc 100%);
+ box-shadow:inset 4px 0 8px #0005;
+}
+.noema-cover-type{position:absolute;z-index:1;inset:0;display:flex;flex-direction:column;justify-content:space-between;gap:5px;padding:8% 7% 7%}
+.noema-cover-type .noema-cover-title{
+ display:block;font-family:Georgia,'Noto Sans Sinhala',serif;font-weight:700;
+ font-size:clamp(10px,9cqw,30px);line-height:1.37;letter-spacing:0;
+ overflow-wrap:anywhere;text-shadow:0 2px 6px #000;color:#fff8e8;
+}
+.noema-cover-type .noema-cover-title.long-title{font-size:clamp(9px,7cqw,23px)}
+.noema-cover-type .noema-cover-author{
+ display:block;font-family:Inter,'Noto Sans Sinhala',sans-serif;font-weight:500;
+ font-size:clamp(8px,5.1cqw,15px);line-height:1.4;letter-spacing:0;
+ overflow-wrap:anywhere;text-shadow:0 1px 5px #000;color:#fff8e8;
+}
+.vs-book-cover.has-illustration .noema-illustrated-cover{height:auto;width:min(100%,300px);max-height:100%}
+@media(max-width:600px){
+ .book-cover{height:clamp(152px,42vw,225px)}
+ .dialog-cover.has-illustration{height:300px}
+ .vs-book-cover.has-illustration .noema-illustrated-cover{width:min(100%,190px)}
+}
+
+/* Keep the 2:3 artwork undistorted even inside narrow collection columns. */
+.book-cover.has-illustration .noema-illustrated-cover{height:auto;width:min(100%,clamp(106px,15vw,160px))}
+.dialog-cover.has-illustration .noema-illustrated-cover{height:auto;width:min(100%,210px)}
+@media(max-width:600px){
+ .book-cover.has-illustration .noema-illustrated-cover{width:min(100%,clamp(88px,27vw,136px))}
+ .dialog-cover.has-illustration .noema-illustrated-cover{width:min(100%,184px)}
+}
