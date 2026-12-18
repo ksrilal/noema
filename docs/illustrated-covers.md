@@ -2,7 +2,7 @@
 
 Ten original, text-free artworks created with ChatGPT's built-in image generation tool, resized to 480 × 720 WebP. No runtime image generation, paid image API, external asset service, or change to the Google Sheets catalogue.
 
-The shared component is `src/components/illustrated-book-cover.tsx`. It matches immutable catalogue Book IDs to local assets in `public/covers/` and overlays the catalogue title and author as live HTML. A missing author is not invented. Each asset is reused on collection tiles, the side detail panel, and the virtual rack's open-book detail. Existing non-pilot covers are unchanged apart from uniform tile cover sizing.
+The shared component is `src/components/illustrated-book-cover.tsx`. It matches immutable catalogue Book IDs to local assets in `public/covers/` and overlays the catalogue title and author as live HTML. A missing author is not invented. Each asset is reused on collection tiles, the side detail panel, and the virtual rack's open-book detail. All non-pilot books use the category template system described below.
 
 ## Pilot and art brief
 
@@ -29,3 +29,9 @@ Shared prompt: Original editorial book-cover artwork, painterly texture, sophist
 4. Verify the tile, sidebar and rack dialog render the same artwork and exact catalogue text.
 
 No new spreadsheet columns or edits are required.
+
+## Reusable category editions
+
+If no custom asset exists for a Book ID, the same shared component selects a category family and a matching graphic motif. It chooses one of four layouts, twelve coordinated color palettes and three motifs per family using a deterministic hash of the Book ID. These are varied across books but stable across refreshes, sorting, filtering and detail views. The pilot's ten original illustrations have priority and retain their existing styling.
+
+The templates are rendered locally using CSS ornamentation, gradients, and existing Lucide motifs, with the catalogue title and author as live text. There are no extra cover files, API requests, or spreadsheet edits for templated volumes. Unknown categories use a general book-themed family.

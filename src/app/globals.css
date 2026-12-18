@@ -953,3 +953,59 @@ html[data-theme-rotating="true"] body,html[data-theme-rotating="true"] .app-shel
  .book-cover.has-illustration .noema-illustrated-cover{width:min(100%,clamp(88px,27vw,136px))}
  .dialog-cover.has-illustration .noema-illustrated-cover{width:min(100%,184px)}
 }
+
+/* Category editions — locally rendered, stable variations; no image downloads. */
+.noema-template-cover{
+ background:radial-gradient(ellipse at 54% 54%,var(--cover-tone),var(--cover-base) 76%);
+ color:var(--cover-gold);
+}
+.noema-template-cover::after{
+ background:linear-gradient(180deg,#08070b3d,transparent 36%,transparent 63%,#08070b45);
+ box-shadow:inset 3px 0 6px #0006;z-index:0;
+}
+.noema-template-pattern,.noema-template-frame,.noema-template-emblem{position:absolute;pointer-events:none}
+.noema-template-pattern{inset:0;opacity:.26;color:var(--cover-gold)}
+.noema-template-frame{inset:5%;border:1px solid color-mix(in srgb,var(--cover-gold) 64%,transparent)}
+.noema-template-emblem{
+ z-index:1;top:49%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;
+ width:48%;aspect-ratio:1;color:var(--cover-gold);border:1px solid var(--cover-gold);
+ border-radius:50%;background:color-mix(in srgb,var(--cover-base) 62%,transparent);
+ box-shadow:0 0 0 5px color-mix(in srgb,var(--cover-gold) 18%,transparent),0 6px 18px #0003;
+}
+.noema-template-emblem svg{width:61%;height:61%;filter:drop-shadow(0 1px 2px #0003)}
+.noema-template-cover .noema-cover-type{z-index:2;padding:12% 10% 10%}
+.noema-template-cover .noema-cover-title{font-size:clamp(9px,8.5cqw,28px);color:#fff8e8}
+.noema-template-cover .noema-cover-title.long-title{font-size:clamp(8px,6.8cqw,23px)}
+.noema-template-cover .noema-cover-title.extra-long-title{font-size:clamp(7px,5.3cqw,18px)}
+.noema-template-cover .noema-cover-author{color:#fff8e8}
+.noema-template-cover .noema-cover-author.long-author{font-size:clamp(7px,4.4cqw,13px)}
+/* 0 — engraved medallion */
+.noema-template-0 .noema-template-pattern{
+ background:repeating-radial-gradient(circle at 50% 49%,transparent 0 8%,currentColor 8.2% 8.6%,transparent 9% 13%);
+ mask-image:linear-gradient(transparent 12%,black 36%,black 65%,transparent 90%);
+}
+.noema-template-0 .noema-template-frame{border-radius:42% 42% 4% 4% / 17% 17% 3% 3%;outline:1px solid #ffffff20;outline-offset:-4px}
+/* 1 — geometric art deco */
+.noema-template-1 .noema-template-pattern{
+ background:repeating-linear-gradient(45deg,transparent 0 12%,currentColor 12.3% 13%,transparent 13.4% 20%),repeating-linear-gradient(-45deg,transparent 0 12%,currentColor 12.3% 13%,transparent 13.4% 20%);
+ mask-image:linear-gradient(transparent 12%,black 40%,black 64%,transparent 88%);
+}
+.noema-template-1 .noema-template-frame{inset:6%;outline:1px solid color-mix(in srgb,var(--cover-gold) 30%,transparent);outline-offset:3px}
+.noema-template-1 .noema-template-emblem{border-radius:8%;transform:translate(-50%,-50%) rotate(45deg);width:40%}
+.noema-template-1 .noema-template-emblem svg{transform:rotate(-45deg)}
+/* 2 — modern botanical / sunburst */
+.noema-template-2 .noema-template-pattern{
+ background:repeating-conic-gradient(from -8deg at 50% 49%,currentColor 0deg 1deg,transparent 2deg 15deg);
+ mask-image:radial-gradient(ellipse at 50% 49%,transparent 18%,black 36%,black 52%,transparent 74%);
+}
+.noema-template-2 .noema-template-frame{border-left-width:3px;border-right:0;border-top:0;border-bottom:0;inset:9% 7%}
+.noema-template-2 .noema-template-emblem{border-radius:50% 50% 7% 7%;height:34%;width:45%;top:50%}
+/* 3 — contemporary woven panel */
+.noema-template-3 .noema-template-pattern{
+ background:repeating-linear-gradient(0deg,transparent 0 6%,currentColor 6.2% 6.7%,transparent 7% 10%),repeating-linear-gradient(90deg,transparent 0 11%,currentColor 11.2% 11.8%,transparent 12% 17%);
+ mask-image:linear-gradient(transparent 20%,black 40%,black 64%,transparent 82%);
+}
+.noema-template-3 .noema-template-frame{inset:7%;border-top-width:3px;border-bottom-width:3px;border-left:0;border-right:0}
+.noema-template-3 .noema-template-emblem{border-radius:3%;width:51%;height:26%;box-shadow:0 0 0 3px #ffffff18,0 5px 15px #0003}
+
+.noema-template-cover:has(.extra-long-title) .noema-template-emblem{top:61%;width:38%;height:auto;aspect-ratio:1;opacity:.78}

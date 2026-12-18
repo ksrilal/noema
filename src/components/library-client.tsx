@@ -11,7 +11,7 @@ import {
   Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer,
   Tooltip, XAxis, YAxis,
 } from "recharts";
-import { IllustratedBookCover, hasIllustratedCover } from "@/components/illustrated-book-cover";
+import { IllustratedBookCover } from "@/components/illustrated-book-cover";
 import type { Book, LibraryView } from "@/types/book";
 import { literaryQuotes } from "@/data/quotes";
 import { VirtualBookshelf } from "@/components/virtual-bookshelf";
@@ -88,23 +88,9 @@ function StatusTag({ value }: { value: string }) {
     <i />{value}
   </span>;
 }
-const COVER_PALETTES = [
-  ["#5B3CC4", "#9875F1"], ["#315D86", "#78A8DA"],
-  ["#1F7778", "#6DC3B7"], ["#975475", "#D99AB8"],
-  ["#835A35", "#D6A66B"], ["#495B9A", "#929FE4"],
-  ["#556A48", "#A3BC80"], ["#7C4F9B", "#BA91D5"],
-  ["#9B555A", "#D88B8F"], ["#396D86", "#7CC3CE"],
-  ["#765C9B", "#AD98DC"], ["#846A46", "#C5AC80"],
-] as const;
-function coverPalette(id: string) {
-  // Stable per-book color, so sorting and filtering never changes its cover.
-  let hash = 0;
-  for (const char of id) hash = (Math.imul(hash, 31) + char.charCodeAt(0)) | 0;
-  return COVER_PALETTES[(hash >>> 0) % COVER_PALETTES.length];
-}
 function BookTile({ book, onClick }: { book: Book; onClick: () => void }) {
   return <button type="button" className="book-tile" onClick={onClick}>
-    {hasIllustratedCover(book)?<span className="book-cover has-illustration"><IllustratedBookCover book={book}/></span>:<span className="book-cover patterned-cover" style={{ background: `linear-gradient(135deg, ${coverPalette(book.id)[0]}, ${coverPalette(book.id)[1]})` }}><span className="cover-books" aria-hidden="true"><BookOpen size={56} strokeWidth={1.15}/></span><span className="cover-foot">NOEMA</span></span>}
+    <span className="book-cover has-illustration"><IllustratedBookCover book={book}/></span>
     <span className="book-tile-content"><span className="book-id">{book.id} · {book.driveLink ? book.format || "Ebook" : book.rackShelf || "Location unassigned"}</span><strong className="book-title">{book.title}</strong><span className="book-author">{book.author || "Author not listed"}</span><StatusTag value={book.availability} /></span>
     <ArrowUpRight size={16} className="book-tile-arrow"/>
   </button>;
@@ -314,6 +300,6 @@ export function LibraryClient({ books, ebooks = [], libraryOrder = [], error }: 
       </div>
     </main>
     {reading ? <div className={"reader-layer " + (readerFullscreen ? "reader-fullscreen" : "")} role="dialog" aria-modal="true" aria-label={"Reading "+reading.title}><div className="reader-toolbar"><div><small>NOEMA READER · {reading.id}</small><strong>{reading.title}</strong></div><div className="reader-actions"><a title="Open original" target="_blank" rel="noopener noreferrer" href={reading.driveLink}><ExternalLink size={18}/></a><button aria-label="Toggle reader size" onClick={()=>setReaderFullscreen(!readerFullscreen)}>{readerFullscreen?<Minimize2 size={18}/>:<Maximize2 size={18}/>}</button><button aria-label="Close reader" onClick={()=>{setReading(null);setReaderFullscreen(false);}}><X size={19}/></button></div></div><div className="reader-body">{reading.format === "PDF" && reading.driveId ? <iframe title={"Reading "+reading.title} src={"https://drive.google.com/file/d/"+encodeURIComponent(reading.driveId)+"/preview"} allow="autoplay" referrerPolicy="no-referrer"/> : <div className="reader-fallback"><BookOpen size={54}/><h2>Open this EPUB in Google Drive</h2><p>In-browser EPUB rendering requires a downloadable file endpoint. Your original ebook is available through the link below.</p><a href={reading.driveLink} target="_blank" rel="noopener noreferrer">Open ebook <ExternalLink size={16}/></a></div>}</div></div> : null}
-    {selected ? <div className="modal-layer" role="presentation" onMouseDown={(event)=>{if(event.target===event.currentTarget)setSelected(null);}}><section className="book-dialog" role="dialog" aria-modal="true" aria-label={"Book details: "+selected.title}><div className="dialog-top"><span>VOLUME DETAILS · {selected.id}{!selected.driveLink ? " · " + (selected.rackShelf || "Location unassigned") : ""}</span><button className="icon-button" aria-label="Close book details" onClick={()=>setSelected(null)}><X size={19}/></button></div>{hasIllustratedCover(selected)?<div className="dialog-cover has-illustration"><IllustratedBookCover book={selected} priority/></div>:<div className="dialog-cover"><BookOpen size={48} strokeWidth={1.1}/><span>NOEMA COLLECTION</span></div>}<h2>{selected.title}</h2><p className="dialog-author">{selected.author || "Author not listed"}</p><StatusTag value={selected.availability}/>{selected.driveLink ? <div className="ebook-dialog-actions"><button type="button" onClick={()=>{setReading(selected);setSelected(null);}}>Read ebook <BookOpen size={17}/></button><a href={selected.driveLink} target="_blank" rel="noopener noreferrer">Open in Drive <ExternalLink size={16}/></a></div> : null}<div className="book-facts">{([["Category",selected.category],["Subcategory",selected.subcategory],["Subject",selected.subject],["Translator / Editor",selected.translator],["Language",selected.language],["Medium",selected.medium],["Format",selected.format || ""],["Availability reason",selected.availabilityReason],...(selected.availability.toLowerCase() === "unavailable" ? [["Borrowed by",selected.borrowedBy || "Unknown"],["Borrowed date",selected.borrowedDate || "Unknown"]] as [string,string][] : []),["Last updated",selected.lastUpdated]] as const).filter((x)=>x[1]).map(([label,value])=><div key={label}><span>{label}</span><strong>{value}</strong></div>)}</div></section></div> : null}
+    {selected ? <div className="modal-layer" role="presentation" onMouseDown={(event)=>{if(event.target===event.currentTarget)setSelected(null);}}><section className="book-dialog" role="dialog" aria-modal="true" aria-label={"Book details: "+selected.title}><div className="dialog-top"><span>VOLUME DETAILS · {selected.id}{!selected.driveLink ? " · " + (selected.rackShelf || "Location unassigned") : ""}</span><button className="icon-button" aria-label="Close book details" onClick={()=>setSelected(null)}><X size={19}/></button></div><div className="dialog-cover has-illustration"><IllustratedBookCover book={selected} priority/></div><h2>{selected.title}</h2><p className="dialog-author">{selected.author || "Author not listed"}</p><StatusTag value={selected.availability}/>{selected.driveLink ? <div className="ebook-dialog-actions"><button type="button" onClick={()=>{setReading(selected);setSelected(null);}}>Read ebook <BookOpen size={17}/></button><a href={selected.driveLink} target="_blank" rel="noopener noreferrer">Open in Drive <ExternalLink size={16}/></a></div> : null}<div className="book-facts">{([["Category",selected.category],["Subcategory",selected.subcategory],["Subject",selected.subject],["Translator / Editor",selected.translator],["Language",selected.language],["Medium",selected.medium],["Format",selected.format || ""],["Availability reason",selected.availabilityReason],...(selected.availability.toLowerCase() === "unavailable" ? [["Borrowed by",selected.borrowedBy || "Unknown"],["Borrowed date",selected.borrowedDate || "Unknown"]] as [string,string][] : []),["Last updated",selected.lastUpdated]] as const).filter((x)=>x[1]).map(([label,value])=><div key={label}><span>{label}</span><strong>{value}</strong></div>)}</div></section></div> : null}
   </div>;
 }
