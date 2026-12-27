@@ -35,3 +35,7 @@ No new spreadsheet columns or edits are required.
 If no custom asset exists for a Book ID, the same shared component selects a category family and a matching graphic motif. It chooses one of four layouts, twelve coordinated color palettes and three motifs per family using a deterministic hash of the Book ID. These are varied across books but stable across refreshes, sorting, filtering and detail views. The pilot's ten original illustrations have priority and retain their existing styling.
 
 The templates are rendered locally using CSS ornamentation, gradients, and existing Lucide motifs, with the catalogue title and author as live text. There are no extra cover files, API requests, or spreadsheet edits for templated volumes. Unknown categories use a general book-themed family.
+
+## Finished cover artwork
+
+BK-696 (The Disciplined Investor — Mastering the 7 Phases of Wealth Building, Keerthi Srilal) uses the author-provided complete cover. The original 1365 × 2048 WebP is stored unchanged at `public/covers/bk-696.webp`. `FINISHED_COVERS` bypasses the HTML typography overlay and shading so the original design is retained.

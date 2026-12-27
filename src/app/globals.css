@@ -1009,3 +1009,7 @@ html[data-theme-rotating="true"] body,html[data-theme-rotating="true"] .app-shel
 .noema-template-3 .noema-template-emblem{border-radius:3%;width:51%;height:26%;box-shadow:0 0 0 3px #ffffff18,0 5px 15px #0003}
 
 .noema-template-cover:has(.extra-long-title) .noema-template-emblem{top:61%;width:38%;height:auto;aspect-ratio:1;opacity:.78}
+
+/* Finished cover designs already include their typography. */
+.noema-finished-cover::after{display:none}
+.noema-finished-cover>img{object-fit:contain}

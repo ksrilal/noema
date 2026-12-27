@@ -21,8 +21,12 @@ const COVER_ART: Readonly<Record<string, string>> = {
   "BK-180": "/covers/bk-180.webp",
   "BK-400": "/covers/bk-400.webp",
   "BK-689": "/covers/bk-689.webp",
+  "BK-696": "/covers/bk-696.webp",
 };
 
+
+// These images include the finished title and author, so no text overlay is needed.
+const FINISHED_COVERS = new Set(["BK-696"]);
 
 // Original illustrations always take priority over reusable designs.
 export function hasIllustratedCover(book: Book): boolean {
@@ -121,6 +125,13 @@ function CategoryCover({book}: {book: Book}) {
 
 export function IllustratedBookCover({ book, priority = false }: { book: Book; priority?: boolean }) {
   if (!hasIllustratedCover(book)) return <CategoryCover book={book}/>;
+  if (FINISHED_COVERS.has(book.id)) {
+    return <span className="noema-illustrated-cover noema-finished-cover">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={COVER_ART[book.id]} alt={[book.title, book.author].filter(Boolean).join(" — ")}
+        width={1365} height={2048} loading={priority ? "eager" : "lazy"} decoding="async"/>
+    </span>;
+  }
   return (
     <span className="noema-illustrated-cover">
       {/* Artwork is decorative; titles and authors are real HTML. */}
